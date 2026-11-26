@@ -327,11 +327,14 @@ export interface Project {
   summary: string;
   overview: string;
   challenge: string;
+  highlights?: { title: string; detail: string }[];
   capabilities: string[];
   stack: string[];
   credit?: string;
   liveUrl?: string;
   playStoreUrl?: string;
+  /** Optional descriptive labels for numbered Android screenshots (public/work/<slug>-1.jpg, etc.). */
+  screenLabels?: string[];
   /** Primary homepage screenshot of the live site, captured with `npm run screenshots`. */
   screenshot?: string;
   /** Additional inner-page screenshot showing a second live view of the platform. */
@@ -351,19 +354,37 @@ export const PROJECTS: Project[] = [
     slug: 'chahat',
     number: '01',
     name: 'Chahat',
-    category: 'Social and friendship',
-    type: 'Android app',
+    category: 'Dating and social',
+    type: 'Android dating app',
     platform: 'android',
-    summary: 'An Android app for meeting new people and building friendships, live on Google Play.',
+    summary: 'An Android dating app with right and left swipe matching, private chat, voice notes and 1-to-1 video calls, live on Google Play.',
     overview:
-      'Built by Spesio Technologies for its client, Chahat is an Android app for meeting new people and building friendships, published on Google Play. Members discover profiles by city and preferences, match on mutual interest, and stay connected through real-time chat, voice notes, profile voice intros and video calls.',
+      'Built by Spesio Technologies for its client, Chahat is an Android dating app for meeting new people and building meaningful connections, published on Google Play. Members browse nearby profiles with right swipe to like, left swipe to pass, rewind and Daily Picks, then connect through real-time private chat, voice notes, profile voice intros and one-to-one video calls.',
     challenge:
-      'A live social Android app has to protect member privacy, enforce plan limits on the server and adapt cleanly across phones, tablets and foldable screens. Profile access, chat rules, video call tokens, Google Play purchases and moderation controls all had to be enforced at the database and Edge Function layer rather than trusting the client.',
+      'A live Android dating app has to protect member privacy, enforce daily like and plan limits on the server, and adapt cleanly across phones, tablets and foldable screens. Profile discovery, chat permissions, video call tokens, Google Play Billing verification and moderation controls all had to be enforced at the database and Edge Function layer rather than trusting the client.',
+    highlights: [
+      {
+        title: 'Right & left swipe',
+        detail: 'Swipe right to like, swipe left to pass, rewind or send super-likes across nearby Daily Picks with match percentages.',
+      },
+      {
+        title: 'Real-time private chat',
+        detail: 'Instant one-to-one messaging with read receipts, Connection Journey prompts, photos, view-once media, reactions and safety notices.',
+      },
+      {
+        title: 'Voice notes & intros',
+        detail: 'Record and play waveform voice notes directly inside chat threads alongside short voice intros on member profiles.',
+      },
+      {
+        title: '1-to-1 video calls',
+        detail: 'Live video calling over Agora with picture-in-picture self-preview, mute, camera flip and server-issued join tokens.',
+      },
+    ],
     capabilities: [
-      'Profile discovery with city selection, preference filters, mutual matching and profile voice intros',
-      'Real-time chat with text, photos, view-once media, GIFs, voice notes, swipe replies, reactions and screenshot protection',
-      'One-to-one video calls over Agora with server-issued join tokens and Android picture-in-picture support',
-      'Prepaid non-auto-renewing premium plans verified server-side through Google Play Billing',
+      'Swipe-based dating discovery with right swipe to like, left swipe to pass, rewind, super-likes, Daily Picks, match percentage, city and distance filters, and relationship intent tags',
+      'Real-time private chat with text messages, read receipts, photos, view-once media, GIFs, waveform voice notes, swipe replies, reactions, icebreakers, Connection Journey prompts and screenshot protection',
+      'One-to-one live video calls over Agora with picture-in-picture self-preview, mute/camera controls and server-issued join tokens',
+      'Prepaid non-auto-renewing premium plans and daily like limits verified server-side through Google Play Billing',
       'Supabase Auth, PostgreSQL Row Level Security, Storage, Realtime and ten Supabase Edge Functions',
       'Staff moderation controls for photo review, reports, verified profile badges and account suspension',
       'In-app and web account deletion, data export, blocking and unmatching workflows',
@@ -372,6 +393,12 @@ export const PROJECTS: Project[] = [
     stack: ['React Native', 'Expo', 'TypeScript', 'Supabase', 'Agora', 'Google Play Billing'],
     credit: 'Built by Spesio Technologies for its client.',
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.chahat.dating',
+    screenLabels: [
+      'Swipe discovery',
+      'Private chat & voice notes',
+      '1-to-1 video call',
+      'Match card feed',
+    ],
     service: 'android-app-development',
     hue: ['#D98B6C', '#2B2019'],
     motif: 'chat',

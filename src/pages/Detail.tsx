@@ -20,7 +20,7 @@ import {
 import { AREAS, AREA_GROUPS } from '../content/guides';
 import { Arrow, Breadcrumbs, Btn } from '../components/ui';
 import { CoverArt } from '../components/CoverArt';
-import { LiveShot, PhoneShot, ProjectScreen, ServiceArt, getWorkScreens } from '../components/Mockups';
+import { LiveShot, PhoneShot, PhoneTrio, ProjectScreen, ServiceArt, getWorkScreens } from '../components/Mockups';
 import { Contact } from './Home';
 
 export function CaseStudy({ slug }: { slug: string }) {
@@ -36,7 +36,7 @@ export function CaseStudy({ slug }: { slug: string }) {
         <div className="wrap">
           <Breadcrumbs items={[['Home', '/'], ['Work', '/#work'], [p.name]]} />
           <span className="label label--accent">
-            {p.platform === 'android' ? 'Android app' : p.type}, {p.category.toLowerCase()}
+            {p.type}, {p.category.toLowerCase()}
           </span>
           <h1 className="h1">{p.name}</h1>
           <p className="lead">{p.summary}</p>
@@ -82,16 +82,22 @@ export function CaseStudy({ slug }: { slug: string }) {
           </div>
         ) : p.platform === 'android' && androidScreens.length > 0 ? (
           <div className="cs-phone-gallery" data-rv="">
-            {androidScreens.map((src, i) => (
-              <figure key={src} className="cs-gallery__item">
-                <PhoneShot
-                  src={src}
-                  alt={`${p.name} Android app screenshot ${i + 1}`}
-                  fallbackSlug={p.slug}
-                />
-                <figcaption className="cs-gallery__cap">Screen {String(i + 1).padStart(2, '0')}</figcaption>
-              </figure>
-            ))}
+            {androidScreens.map((src, i) => {
+              const screenLabel = p.screenLabels?.[i];
+              return (
+                <figure key={src} className="cs-gallery__item">
+                  <PhoneShot
+                    src={src}
+                    alt={`${p.name} Android app screenshot: ${screenLabel ?? `Screen ${i + 1}`}`}
+                    fallbackSlug={p.slug}
+                  />
+                  <figcaption className="cs-gallery__cap">
+                    Screen {String(i + 1).padStart(2, '0')}
+                    {screenLabel ? ` · ${screenLabel}` : ''}
+                  </figcaption>
+                </figure>
+              );
+            })}
           </div>
         ) : p.platform === 'android' ? (
           <div className="cs-media cs-media--phone" data-rv="">
@@ -103,6 +109,18 @@ export function CaseStudy({ slug }: { slug: string }) {
           </div>
         )}
 
+        {p.highlights && p.highlights.length > 0 && (
+          <div className="cs-highlights" data-rv="" aria-label={`${p.name} core features`}>
+            {p.highlights.map((item, i) => (
+              <div key={item.title} className="cs-highlight">
+                <span className="label label--accent">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{item.title}</h3>
+                <p>{item.detail}</p>
+              </div>
+            ))}
+          </div>
+        )}
+
         <div className="detail">
           <aside className="facts">
             <div>
@@ -111,7 +129,7 @@ export function CaseStudy({ slug }: { slug: string }) {
             </div>
             <div>
               <span className="label">Platform</span>
-              <span>{p.platform === 'android' ? 'Android app' : p.type}</span>
+              <span>{p.type}</span>
             </div>
             <div>
               <span className="label">Technology</span>
@@ -237,7 +255,16 @@ export function ServicesPage() {
                     ) : pillar.id === 'android-applications' ? (() => {
                       const androidSlug = linkedProject?.slug ?? 'chahat';
                       const screens = getWorkScreens(androidSlug);
-                      return screens.length > 0 ? (
+                      return screens.length >= 3 ? (
+                        <div className="svc-pillar__mockup svc-pillar__mockup--trio">
+                          <PhoneTrio
+                            screens={screens}
+                            name={linkedProject?.name ?? 'Android app'}
+                            labels={linkedProject?.screenLabels}
+                            fallbackSlug={androidSlug}
+                          />
+                        </div>
+                      ) : screens.length > 0 ? (
                         <div className="svc-pillar__mockup">
                           <PhoneShot
                             src={screens[0]}

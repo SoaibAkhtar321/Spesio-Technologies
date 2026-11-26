@@ -231,6 +231,61 @@ export function PhoneShot({ src, alt, fallbackSlug }: { src: string; alt: string
   );
 }
 
+/**
+ * Displays up to three real Android screenshots side by side in sleek phone bezels
+ * (chat on the left, main swipe discovery elevated in the center, video call on the right).
+ * On narrow mobile thumbnails only the center screen is shown; falls back cleanly to ProjectScreen on error.
+ */
+export function PhoneTrio({
+  screens,
+  name,
+  labels,
+  fallbackSlug,
+}: {
+  screens: string[];
+  name: string;
+  labels?: string[];
+  fallbackSlug: string;
+}) {
+  const [failed, setFailed] = useState(false);
+  if (failed || screens.length === 0) return <ProjectScreen slug={fallbackSlug} />;
+  if (screens.length < 3) {
+    return (
+      <PhoneShot
+        src={screens[0]}
+        alt={`${name} Android app screenshot`}
+        fallbackSlug={fallbackSlug}
+      />
+    );
+  }
+
+  // Order visually: left = Chat (index 1), center = Swipe Discovery (index 0), right = Video Call (index 2)
+  const slots = [
+    { src: screens[1], label: labels?.[1] ?? 'Chat', mid: false },
+    { src: screens[0], label: labels?.[0] ?? 'Discover', mid: true },
+    { src: screens[2], label: labels?.[2] ?? 'Video call', mid: false },
+  ];
+
+  return (
+    <div className="phonetrio pscreen">
+      {slots.map((slot) => (
+        <div key={slot.src} className={`phonetrio__phone${slot.mid ? ' is-mid' : ''}`}>
+          <div className="phonetrio__notch" aria-hidden="true" />
+          <img
+            src={slot.src}
+            alt={`${name} Android app screen: ${slot.label}`}
+            width={360}
+            height={780}
+            loading="lazy"
+            decoding="async"
+            onError={() => setFailed(true)}
+          />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /** Detailed mini screens of each real project for the work section. */
 export function LiveShot({ src, url, alt }: { src: string; url: string; alt: string }) {
   return (

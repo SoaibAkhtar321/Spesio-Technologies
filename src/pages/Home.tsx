@@ -13,7 +13,7 @@ import {
   SITE,
 } from '../content/site';
 import { Btn, Arrow, SectionHead } from '../components/ui';
-import { BrowserFrame, HeroComposite, LiveShot, PhoneShot, ProjectScreen, getWorkScreens } from '../components/Mockups';
+import { BrowserFrame, HeroComposite, LiveShot, PhoneShot, PhoneTrio, ProjectScreen, getWorkScreens } from '../components/Mockups';
 import { DetailModal, type ModalState } from '../components/DetailModal';
 import { CoverArt } from '../components/CoverArt';
 
@@ -222,6 +222,15 @@ function Work({ onOpen }: { onOpen: (m: ModalState) => void }) {
                       url={p.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}
                       alt={`Live preview of ${p.name}`}
                     />
+                  ) : androidScreens.length >= 3 ? (
+                    <div className="work-tap__android work-tap__trio">
+                      <PhoneTrio
+                        screens={androidScreens}
+                        name={p.name}
+                        labels={p.screenLabels}
+                        fallbackSlug={p.slug}
+                      />
+                    </div>
                   ) : androidScreens.length > 0 ? (
                     <div className="work-tap__android work-tap__phoneshot">
                       <PhoneShot
@@ -238,7 +247,7 @@ function Work({ onOpen }: { onOpen: (m: ModalState) => void }) {
                   {p.platform === 'android' ? (
                     <span className="work-tap__screens">
                       <Smartphone size={12} aria-hidden="true" />
-                      Android app
+                      {p.type}
                     </span>
                   ) : (
                     p.secondaryScreenshot && (

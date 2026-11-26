@@ -229,31 +229,68 @@ export function DetailModal({ modal, onClose }: DetailModalProps) {
                   <div className="dmodal-gallery">
                     {androidScreens.length > 1 && (
                       <div className="dmodal-shot-bar" role="tablist" aria-label="App screenshots">
-                        {androidScreens.map((src, i) => (
-                          <button
-                            key={src}
-                            type="button"
-                            role="tab"
-                            aria-selected={androidShotIdx === i}
-                            onClick={() => setAndroidShotIdx(i)}
-                          >
-                            <Layers size={14} aria-hidden="true" />
-                            Screen {String(i + 1).padStart(2, '0')}
-                          </button>
-                        ))}
+                        {androidScreens.map((src, i) => {
+                          const label = modal.project.screenLabels?.[i];
+                          return (
+                            <button
+                              key={src}
+                              type="button"
+                              role="tab"
+                              aria-selected={androidShotIdx === i}
+                              onClick={() => setAndroidShotIdx(i)}
+                            >
+                              <Layers size={14} aria-hidden="true" />
+                              {label ? `${String(i + 1).padStart(2, '0')} · ${label}` : `Screen ${String(i + 1).padStart(2, '0')}`}
+                            </button>
+                          );
+                        })}
                       </div>
                     )}
-                    <div className="dmodal-mockup">
+                    <div className="dmodal-mockup dmodal-mockup--phone">
                       <PhoneShot
                         src={activeAndroidShot}
-                        alt={`${modal.project.name} Android app screen ${androidShotIdx + 1}`}
+                        alt={`${modal.project.name} Android app screen: ${modal.project.screenLabels?.[androidShotIdx] ?? `Screen ${androidShotIdx + 1}`}`}
                         fallbackSlug={modal.project.slug}
                       />
                     </div>
+                    {androidScreens.length > 1 && (
+                      <div className="dmodal-phone-thumbs" aria-label="All app screens">
+                        {androidScreens.map((src, i) => {
+                          const label = modal.project.screenLabels?.[i] ?? `Screen ${i + 1}`;
+                          return (
+                            <button
+                              key={src}
+                              type="button"
+                              className={`dmodal-phone-thumb${androidShotIdx === i ? ' is-active' : ''}`}
+                              onClick={() => setAndroidShotIdx(i)}
+                            >
+                              <img
+                                src={src}
+                                alt={`${modal.project.name} preview: ${label}`}
+                                width={140}
+                                height={280}
+                              />
+                              <span>{label}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
                 ) : (
                   <div className="dmodal-mockup">
                     <ProjectScreen slug={modal.project.slug} />
+                  </div>
+                )}
+
+                {modal.project.highlights && modal.project.highlights.length > 0 && (
+                  <div className="dmodal-highlights" aria-label="Key app features">
+                    {modal.project.highlights.map((item) => (
+                      <div key={item.title} className="dmodal-highlight">
+                        <strong>{item.title}</strong>
+                        <p>{item.detail}</p>
+                      </div>
+                    ))}
                   </div>
                 )}
 
