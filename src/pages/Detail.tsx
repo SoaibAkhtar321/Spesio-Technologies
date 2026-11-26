@@ -20,7 +20,7 @@ import {
 import { AREAS, AREA_GROUPS } from '../content/guides';
 import { Arrow, Breadcrumbs, Btn } from '../components/ui';
 import { CoverArt } from '../components/CoverArt';
-import { LiveShot, ProjectScreen, ServiceArt } from '../components/Mockups';
+import { LiveShot, PhoneShot, ProjectScreen, ServiceArt, getWorkScreens } from '../components/Mockups';
 import { Contact } from './Home';
 
 export function CaseStudy({ slug }: { slug: string }) {
@@ -28,6 +28,7 @@ export function CaseStudy({ slug }: { slug: string }) {
   const idx = PROJECTS.findIndex((x) => x.slug === slug);
   const next = PROJECTS[(idx + 1) % PROJECTS.length];
   const service = getService(p.service)!;
+  const androidScreens = p.platform === 'android' ? getWorkScreens(p.slug) : [];
 
   return (
     <article>
@@ -35,22 +36,30 @@ export function CaseStudy({ slug }: { slug: string }) {
         <div className="wrap">
           <Breadcrumbs items={[['Home', '/'], ['Work', '/#work'], [p.name]]} />
           <span className="label label--accent">
-            {p.type}, {p.category.toLowerCase()}
+            {p.platform === 'android' ? 'Android app' : p.type}, {p.category.toLowerCase()}
           </span>
           <h1 className="h1">{p.name}</h1>
           <p className="lead">{p.summary}</p>
-          {p.liveUrl && (
+          {p.playStoreUrl ? (
             <div className="phero__ctas">
-              <Btn href={p.liveUrl} external>
-                Visit the live site
+              <Btn href={p.playStoreUrl} external>
+                Get it on Google Play
               </Btn>
             </div>
+          ) : (
+            p.liveUrl && (
+              <div className="phero__ctas">
+                <Btn href={p.liveUrl} external>
+                  Visit the live site
+                </Btn>
+              </div>
+            )
           )}
         </div>
       </header>
 
       <div className="wrap">
-        {p.screenshot && p.liveUrl ? (
+        {p.platform === 'web' && p.screenshot && p.liveUrl ? (
           <div className={`cs-gallery${p.secondaryScreenshot ? ' cs-gallery--dual' : ''}`} data-rv="">
             <figure className="cs-gallery__item">
               <LiveShot
@@ -71,6 +80,23 @@ export function CaseStudy({ slug }: { slug: string }) {
               </figure>
             )}
           </div>
+        ) : p.platform === 'android' && androidScreens.length > 0 ? (
+          <div className="cs-phone-gallery" data-rv="">
+            {androidScreens.map((src, i) => (
+              <figure key={src} className="cs-gallery__item">
+                <PhoneShot
+                  src={src}
+                  alt={`${p.name} Android app screenshot ${i + 1}`}
+                  fallbackSlug={p.slug}
+                />
+                <figcaption className="cs-gallery__cap">Screen {String(i + 1).padStart(2, '0')}</figcaption>
+              </figure>
+            ))}
+          </div>
+        ) : p.platform === 'android' ? (
+          <div className="cs-media cs-media--phone" data-rv="">
+            <ProjectScreen slug={p.slug} />
+          </div>
         ) : (
           <div className="cs-media" data-rv="">
             <CoverArt project={p} />
@@ -84,13 +110,19 @@ export function CaseStudy({ slug }: { slug: string }) {
               <span>{p.category}</span>
             </div>
             <div>
-              <span className="label">Deliverable</span>
-              <span>{p.type}</span>
+              <span className="label">Platform</span>
+              <span>{p.platform === 'android' ? 'Android app' : p.type}</span>
             </div>
             <div>
               <span className="label">Technology</span>
               <span>{p.stack.join(', ')}</span>
             </div>
+            {p.credit && (
+              <div>
+                <span className="label">Credit</span>
+                <span>{p.credit}</span>
+              </div>
+            )}
             <div>
               <span className="label">Service</span>
               <Link className="tlink" href={`/services/${service.slug}`} style={{ justifySelf: 'start' }}>
@@ -202,11 +234,23 @@ export function ServicesPage() {
                         url={linkedProject.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}
                         alt={`Live screenshot of ${linkedProject.name}`}
                       />
-                    ) : pillar.id === 'android-applications' ? (
-                      <div className="svc-pillar__mockup">
-                        <ProjectScreen slug="campusbite" />
-                      </div>
-                    ) : pillar.image ? (
+                    ) : pillar.id === 'android-applications' ? (() => {
+                      const androidSlug = linkedProject?.slug ?? 'chahat';
+                      const screens = getWorkScreens(androidSlug);
+                      return screens.length > 0 ? (
+                        <div className="svc-pillar__mockup">
+                          <PhoneShot
+                            src={screens[0]}
+                            alt={`${linkedProject?.name ?? 'Android app'} screenshot`}
+                            fallbackSlug={androidSlug}
+                          />
+                        </div>
+                      ) : (
+                        <div className="svc-pillar__mockup">
+                          <ProjectScreen slug={androidSlug} />
+                        </div>
+                      );
+                    })() : pillar.image ? (
                       <div className="svc-pillar__photo-wrap">
                         <img
                           className="svc-pillar__photo"
@@ -227,7 +271,9 @@ export function ServicesPage() {
                       {isLiveShot && linkedProject
                         ? `Live client project: ${linkedProject.name}`
                         : pillar.id === 'android-applications'
-                          ? 'Illustrative Android UI preview (CampusBite workflow)'
+                          ? linkedProject && getWorkScreens(linkedProject.slug).length > 0
+                            ? `Live client project: ${linkedProject.name}`
+                            : `Illustrative Android UI preview (${linkedProject?.name ?? 'Chahat'} workflow)`
                           : `Illustrative ${pillar.title.toLowerCase()} preview`}
                     </figcaption>
                   </figure>
@@ -621,7 +667,7 @@ export function ServicePage({ slug }: { slug: string }) {
                 <div className="related">
                   {related.map((p) => (
                     <Link key={p.slug} href={`/work/${p.slug}`} className="card">
-                      {p.screenshot && p.liveUrl ? (
+                      {p.platform === 'web' && p.screenshot && p.liveUrl ? (
                         <div className="card__media card__media--shot">
                           <img
                             className="liveshot"
@@ -640,6 +686,7 @@ export function ServicePage({ slug }: { slug: string }) {
                       )}
                       <div className="card__meta">
                         <h3 className="card__title">{p.name}</h3>
+                        <span className="label">{p.platform === 'android' ? 'Android app' : p.type}</span>
                       </div>
                       <p>{p.summary}</p>
                     </Link>

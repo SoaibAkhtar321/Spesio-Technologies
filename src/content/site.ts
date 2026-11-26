@@ -29,7 +29,7 @@ export const SITE = {
   /** Dates used for schema dateModified and sitemap lastmod. Change only when content really changes. */
   published: CONTENT_PUBLISHED,
   updated: CONTENT_UPDATED,
-  updatedLabel: '9 November 2026',
+  updatedLabel: '26 November 2026',
   socials: {
     instagram: 'https://instagram.com/spesio_technologies',
     youtube: 'https://youtube.com/@spesiotechnologies',
@@ -115,12 +115,12 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     number: '02',
     title: 'Android applications',
     slug: 'android-app-development',
-    summary: 'Native Android apps built in Kotlin with Jetpack Compose for ordering, accounts and daily customer use.',
+    summary: 'Android apps built with Kotlin and Jetpack Compose or React Native (Expo) for ordering, accounts, social features and daily use.',
     details:
-      'Backed by Firebase or your own server so products, orders and customer accounts stay in sync. Includes push notifications and Google Play Store release preparation under your own console account.',
-    useCases: ['Customer ordering and booking apps', 'Business directory and service apps', 'Real-time notifications and order tracking'],
+      'Backed by Firebase or Supabase so accounts, real-time messaging, orders and notifications stay in sync. Includes push notifications and Google Play Store release preparation under your own console account.',
+    useCases: ['Customer ordering, booking and social apps', 'Business directory and service apps', 'Real-time notifications, chat and order tracking'],
     visualType: 'illustration',
-    projectSlug: 'campusbite',
+    projectSlug: 'chahat',
     image: '/images/svc-android.jpg',
   },
   {
@@ -256,29 +256,29 @@ export const SERVICES: Service[] = [
     seoTitle: 'Android App Development',
     titleKey: 'Android App Development',
     answer:
-      'Spesio Technologies builds native Android apps in Kotlin with Jetpack Compose, backed by Firebase or your own server. Apps include login, ordering, payments and push notifications, and we publish them on the Google Play Store under your own account. You receive the full source code on handover.',
+      'Spesio Technologies builds Android apps with Kotlin and Jetpack Compose or React Native (Expo), backed by Firebase or Supabase. Apps include login, real-time messaging, ordering, payments and push notifications, and we publish them on the Google Play Store under your own account. You receive the full source code on handover.',
     faqs: [
-      { question: 'Do you build native Android apps?', answer: 'Yes. We build native Android apps in Kotlin with Jetpack Compose, which gives smooth performance and full access to device features.' },
+      { question: 'How do you build Android apps?', answer: 'We build Android apps with Kotlin and Jetpack Compose or with React Native (Expo), backed by Firebase or Supabase, choosing the stack that fits your requirements, team and timeline.' },
       { question: 'Will you publish the app on the Google Play Store?', answer: 'Yes. We prepare the store listing, screenshots and release, and publish the app under your own Play Console account.' },
       { question: 'Can the app share data with my website?', answer: 'Yes. The app and website can use the same backend, so products, orders and users stay in sync across both.' },
       { question: 'How long does it take to build an Android app?', answer: 'Most Android apps take four to ten weeks depending on scope. We build in phases, so you can launch the core features first and add more after release.' },
-      { question: 'Do you build iPhone apps?', answer: 'Our focus is native Android apps. If you need iPhone users covered as well, a responsive web app is a practical option, and we can discuss other approaches after the discovery call.' },
+      { question: 'Do you build iPhone apps?', answer: 'Our focus is Android apps. If you need iPhone users covered as well, a responsive web app is a practical option, and we can discuss other approaches after the discovery call.' },
     ],
-    shortLine: 'Native Kotlin Android apps published to Play Store.',
-    line: 'Choose this for daily repeat use or phone features. Native Android apps your customers keep on their phone.',
+    shortLine: 'Android apps in Kotlin or React Native (Expo) for Play Store.',
+    line: 'Choose this for daily repeat use or phone features. Android apps your customers keep on their phone.',
     description:
-      'Native Android apps written in Kotlin with Jetpack Compose, backed by Firebase or your own server. Login, catalogues, ordering, payments, push notifications and Play Store publishing, from first release to ongoing updates.',
-    capabilities: ['Login, ordering and payments', 'Push notifications', 'Published on Google Play'],
-    stack: ['Kotlin', 'Jetpack Compose', 'Firebase', 'Cloud Functions'],
+      'Android apps built with Kotlin and Jetpack Compose or React Native (Expo), backed by Firebase or Supabase. Login, catalogues, ordering, real-time chat, payments, push notifications and Play Store publishing, from first release to ongoing updates.',
+    capabilities: ['Login, ordering and payments', 'Push notifications and real-time chat', 'Published on Google Play'],
+    stack: ['Kotlin', 'Jetpack Compose', 'React Native (Expo)', 'TypeScript', 'Firebase', 'Supabase'],
     deliverables: [
-      'Native Kotlin and Jetpack Compose code',
-      'Server side business logic',
+      'Kotlin and Jetpack Compose or React Native (Expo) source code',
+      'Server side business logic with Firebase or Supabase',
       'Push notifications and analytics',
       'Play Store listing and release',
-      'Full source code and Firebase project handed over to you',
+      'Full source code and backend project handed over to you',
     ],
     image: '/images/svc-android.jpg',
-    imageAlt: 'Matte dark Android smartphone displaying a clean native ordering and tracking app',
+    imageAlt: 'Matte dark Android smartphone displaying a clean Android app interface',
   },
   {
     slug: 'ai-integration',
@@ -323,12 +323,15 @@ export interface Project {
   name: string;
   category: string;
   type: string;
+  platform: 'web' | 'android';
   summary: string;
   overview: string;
   challenge: string;
   capabilities: string[];
   stack: string[];
+  credit?: string;
   liveUrl?: string;
+  playStoreUrl?: string;
   /** Primary homepage screenshot of the live site, captured with `npm run screenshots`. */
   screenshot?: string;
   /** Additional inner-page screenshot showing a second live view of the platform. */
@@ -340,16 +343,79 @@ export interface Project {
   };
   service: string;
   hue: [string, string];
-  motif: 'map' | 'queue' | 'thread';
+  motif: 'map' | 'queue' | 'thread' | 'chat';
 }
 
 export const PROJECTS: Project[] = [
   {
-    slug: 'property-planet',
+    slug: 'chahat',
     number: '01',
+    name: 'Chahat',
+    category: 'Social and friendship',
+    type: 'Android app',
+    platform: 'android',
+    summary: 'An Android app for meeting new people and building friendships, live on Google Play.',
+    overview:
+      'Built by Spesio Technologies for its client, Chahat is an Android app for meeting new people and building friendships, published on Google Play. Members discover profiles by city and preferences, match on mutual interest, and stay connected through real-time chat, voice notes, profile voice intros and video calls.',
+    challenge:
+      'A live social Android app has to protect member privacy, enforce plan limits on the server and adapt cleanly across phones, tablets and foldable screens. Profile access, chat rules, video call tokens, Google Play purchases and moderation controls all had to be enforced at the database and Edge Function layer rather than trusting the client.',
+    capabilities: [
+      'Profile discovery with city selection, preference filters, mutual matching and profile voice intros',
+      'Real-time chat with text, photos, view-once media, GIFs, voice notes, swipe replies, reactions and screenshot protection',
+      'One-to-one video calls over Agora with server-issued join tokens and Android picture-in-picture support',
+      'Prepaid non-auto-renewing premium plans verified server-side through Google Play Billing',
+      'Supabase Auth, PostgreSQL Row Level Security, Storage, Realtime and ten Supabase Edge Functions',
+      'Staff moderation controls for photo review, reports, verified profile badges and account suspension',
+      'In-app and web account deletion, data export, blocking and unmatching workflows',
+      'Server-side security hardening and adaptive layouts for phones, tablets and foldable Android screens',
+    ],
+    stack: ['React Native', 'Expo', 'TypeScript', 'Supabase', 'Agora', 'Google Play Billing'],
+    credit: 'Built by Spesio Technologies for its client.',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.chahat.dating',
+    service: 'android-app-development',
+    hue: ['#D98B6C', '#2B2019'],
+    motif: 'chat',
+  },
+  {
+    slug: 'eifa-couture',
+    number: '02',
+    name: 'Eifa Couture',
+    category: 'Fashion e-commerce',
+    type: 'Online store',
+    platform: 'web',
+    summary: 'An online store for a Chikankari label, with payments and an admin back office.',
+    overview:
+      'An e-commerce store for a Chikankari fashion label, with online payments, order history and an admin back office for inventory, refunds and finance reports.',
+    challenge:
+      'A handcrafted label needed a store that felt as considered as the garments, while giving a small team real tools for stock, refunds and finance without a second system.',
+    capabilities: [
+      'Razorpay payment integration',
+      'Order confirmation and order history',
+      'Refund management',
+      'Finance reports with CSV export',
+      'Inventory, category and banner management',
+      'Sign in with Google',
+    ],
+    stack: ['Next.js', 'TypeScript', 'Supabase', 'Razorpay'],
+    liveUrl: 'https://eifacouture.com',
+    screenshot: '/work/eifa-couture.jpg',
+    secondaryScreenshot: {
+      src: '/work/eifa-couture-2.jpg',
+      url: 'eifacouture.com/women',
+      label: "Women's Collection storefront",
+      alt: "Second-page screenshot of the Eifa Couture Women's Collection storefront",
+    },
+    service: 'website-development',
+    hue: ['#E2C29A', '#3A2A1E'],
+    motif: 'thread',
+  },
+  {
+    slug: 'property-planet',
+    number: '03',
     name: 'Property Planet',
     category: 'Real estate',
     type: 'Website and web app',
+    platform: 'web',
     summary: 'A land and plot marketplace with map browsing and admin approved listings.',
     overview:
       'A property marketplace where sellers and agents list plots and land, and buyers browse on a map and send enquiries. Every listing is reviewed by an admin before it goes public, and seller phone numbers are never shown automatically.',
@@ -377,10 +443,11 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'campusbite',
-    number: '02',
+    number: '04',
     name: 'CampusBite',
     category: 'Food ordering',
     type: 'Android app',
+    platform: 'android',
     summary: 'An Android app for ordering campus food and booking pickup slots.',
     overview:
       'A native Android app that lets students order food on campus and helps outlets manage queues and pickup slots. Orders are created on the server, so prices and slot capacity cannot be changed from the phone.',
@@ -396,38 +463,6 @@ export const PROJECTS: Project[] = [
     service: 'android-app-development',
     hue: ['#87A96B', '#2A1F17'],
     motif: 'queue',
-  },
-  {
-    slug: 'eifa-couture',
-    number: '03',
-    name: 'Eifa Couture',
-    category: 'Fashion e-commerce',
-    type: 'Online store',
-    summary: 'An online store for a Chikankari label, with payments and an admin back office.',
-    overview:
-      'An e-commerce store for a Chikankari fashion label, with online payments, order history and an admin back office for inventory, refunds and finance reports.',
-    challenge:
-      'A handcrafted label needed a store that felt as considered as the garments, while giving a small team real tools for stock, refunds and finance without a second system.',
-    capabilities: [
-      'Razorpay payment integration',
-      'Order confirmation and order history',
-      'Refund management',
-      'Finance reports with CSV export',
-      'Inventory, category and banner management',
-      'Sign in with Google',
-    ],
-    stack: ['Next.js', 'TypeScript', 'Supabase', 'Razorpay'],
-    liveUrl: 'https://eifacouture.com',
-    screenshot: '/work/eifa-couture.jpg',
-    secondaryScreenshot: {
-      src: '/work/eifa-couture-2.jpg',
-      url: 'eifacouture.com/women',
-      label: "Women's Collection storefront",
-      alt: "Second-page screenshot of the Eifa Couture Women's Collection storefront",
-    },
-    service: 'website-development',
-    hue: ['#E2C29A', '#3A2A1E'],
-    motif: 'thread',
   },
 ];
 
@@ -580,11 +615,11 @@ export const STACK_GROUPS: StackGroup[] = [
   { title: 'Security', items: ['Google login', 'Email OTP', 'Role based access', 'Admin panel'], line: 'The right people see the right data, and nothing more.' },
   { title: 'AI and automation', items: ['AI integrations', 'Email automation', 'WhatsApp automation'], line: 'Assistants and automations that save your team time.' },
   { title: 'SEO and analytics', items: ['Technical SEO', 'Structured data', 'Core Web Vitals', 'GA4', 'Event and funnel tracking'], line: 'Found on Google, and measured so you know what works.' },
-  { title: 'Mobile', items: ['Kotlin', 'Jetpack Compose', 'Firebase'], line: 'Native Android apps that share data with your website.' },
+  { title: 'Mobile', items: ['Kotlin', 'Jetpack Compose', 'React Native (Expo)', 'Firebase', 'Supabase'], line: 'Android apps that connect cleanly to your backend or website.' },
 ];
 
 /** Flat list kept for places that show a short stack strip. */
-export const STACK = ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'FastAPI', 'Supabase', 'Firebase', 'PostgreSQL', 'Redis', 'Docker', 'AWS', 'Kotlin'];
+export const STACK = ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'FastAPI', 'Supabase', 'Firebase', 'PostgreSQL', 'Redis', 'Docker', 'AWS', 'Kotlin', 'React Native (Expo)'];
 
 export const DELIVERY = {
   heading: 'What you get when we hand over',

@@ -2,7 +2,7 @@ import type { Project } from '../content/site';
 
 /**
  * Drawn cover art for each project, no stock or AI imagery.
- * Each motif hints at the product: a map grid, a pickup queue, embroidery.
+ * Each motif hints at the product: a map grid, a pickup queue, embroidery, chat and calls.
  */
 export function CoverArt({ project }: { project: Project }) {
   const [accent, deep] = project.hue;
@@ -21,8 +21,76 @@ export function CoverArt({ project }: { project: Project }) {
         {project.motif === 'map' && <MapMotif accent={accent} />}
         {project.motif === 'queue' && <QueueMotif accent={accent} />}
         {project.motif === 'thread' && <ThreadMotif accent={accent} />}
+        {project.motif === 'chat' && <ChatMotif accent={accent} />}
       </svg>
     </div>
+  );
+}
+
+function ChatMotif({ accent }: { accent: string }) {
+  const wave = [14, 24, 34, 20, 38, 28, 16, 30, 22, 12];
+  return (
+    <g>
+      {[250, 190, 130].map((r, i) => (
+        <circle
+          key={r}
+          cx="230"
+          cy="310"
+          r={r}
+          fill="none"
+          stroke="#efece6"
+          strokeOpacity={0.07 + i * 0.03}
+          strokeDasharray="4 8"
+        />
+      ))}
+
+      <rect x="430" y="64" width="246" height="492" rx="34" fill="#120e0b" stroke="#efece6" strokeOpacity="0.22" />
+      <rect x="513" y="84" width="80" height="8" rx="4" fill="#efece6" fillOpacity="0.18" />
+
+      <circle cx="476" cy="134" r="18" fill={accent} fillOpacity="0.28" stroke={accent} strokeOpacity="0.8" />
+      <circle cx="476" cy="134" r="7" fill={accent} />
+      <rect x="506" y="124" width="92" height="9" rx="4.5" fill="#efece6" fillOpacity="0.72" />
+      <rect x="506" y="140" width="58" height="7" rx="3.5" fill="#efece6" fillOpacity="0.26" />
+
+      <rect x="454" y="182" width="154" height="54" rx="16" fill="#efece6" fillOpacity="0.09" />
+      <rect x="470" y="198" width="114" height="8" rx="4" fill="#efece6" fillOpacity="0.55" />
+      <rect x="470" y="214" width="76" height="8" rx="4" fill="#efece6" fillOpacity="0.28" />
+
+      <rect x="502" y="254" width="150" height="54" rx="16" fill={accent} fillOpacity="0.9" />
+      <rect x="518" y="270" width="108" height="8" rx="4" fill="#120e0b" fillOpacity="0.82" />
+      <rect x="518" y="286" width="68" height="8" rx="4" fill="#120e0b" fillOpacity="0.45" />
+
+      <rect x="454" y="328" width="176" height="54" rx="16" fill="#efece6" fillOpacity="0.09" stroke={accent} strokeOpacity="0.35" />
+      <circle cx="480" cy="355" r="13" fill={accent} />
+      <path d="M477 349 L487 355 L477 361 Z" fill="#120e0b" />
+      {wave.map((h, i) => (
+        <rect
+          key={i}
+          x={504 + i * 11}
+          y={355 - h / 2}
+          width="5"
+          height={h}
+          rx="2.5"
+          fill={i < 5 ? accent : '#efece6'}
+          fillOpacity={i < 5 ? 0.95 : 0.3}
+        />
+      ))}
+
+      <rect x="454" y="406" width="198" height="72" rx="16" fill="#efece6" fillOpacity="0.05" stroke="#efece6" strokeOpacity="0.16" />
+      <rect x="470" y="422" width="46" height="40" rx="10" fill={accent} fillOpacity="0.22" stroke={accent} strokeOpacity="0.7" />
+      <rect x="528" y="428" width="96" height="8" rx="4" fill="#efece6" fillOpacity="0.6" />
+      <rect x="528" y="444" width="64" height="7" rx="3.5" fill={accent} fillOpacity="0.8" />
+
+      <g transform="translate(178 265)">
+        <circle r="44" fill={accent} fillOpacity="0.16" stroke={accent} strokeOpacity="0.65" />
+        <circle r="14" fill={accent} />
+      </g>
+      <g transform="translate(292 365)">
+        <circle r="36" fill="#87A96B" fillOpacity="0.16" stroke="#87A96B" strokeOpacity="0.65" />
+        <circle r="11" fill="#87A96B" />
+      </g>
+      <path d="M214 294 Q 260 320 264 338" stroke="#efece6" strokeOpacity="0.45" strokeDasharray="3 6" fill="none" />
+    </g>
   );
 }
 

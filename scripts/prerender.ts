@@ -195,7 +195,7 @@ ${ABOUT.team}
 ${SERVICES.map((s) => `### ${s.seoTitle}\n${s.description}\nCapabilities: ${s.capabilities.join(', ')}.\nTechnology: ${s.stack.join(', ')}.\nDeliverables: ${s.deliverables.join('; ')}.\nURL: ${SITE.url}/services/${s.slug}\n${s.faqs.map((f) => `Q: ${f.question}\nA: ${f.answer}`).join('\n')}`).join('\n\n')}
 
 ## Case studies
-${PROJECTS.map((p) => `### ${p.name} (${p.category})\n${p.overview}\nChallenge: ${p.challenge}\nBuilt: ${p.capabilities.join('; ')}.\nStack: ${p.stack.join(', ')}.${p.liveUrl ? `\nLive: ${p.liveUrl}` : ''}\nURL: ${SITE.url}/work/${p.slug}`).join('\n\n')}
+${PROJECTS.map((p) => `### ${p.name} (${p.category})\n${p.overview}\nChallenge: ${p.challenge}\nBuilt: ${p.capabilities.join('; ')}.\nStack: ${p.stack.join(', ')}.${p.liveUrl ? `\nLive: ${p.liveUrl}` : ''}${p.playStoreUrl ? `\nGoogle Play: ${p.playStoreUrl}` : ''}\nURL: ${SITE.url}/work/${p.slug}`).join('\n\n')}
 
 ## Technology stack
 ${STACK_GROUPS.map((g) => `- ${g.title}: ${g.items.join(', ')}. ${g.line}`).join('\n')}

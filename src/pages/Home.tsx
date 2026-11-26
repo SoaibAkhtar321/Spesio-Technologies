@@ -13,7 +13,7 @@ import {
   SITE,
 } from '../content/site';
 import { Btn, Arrow, SectionHead } from '../components/ui';
-import { BrowserFrame, HeroComposite, LiveShot, ProjectScreen } from '../components/Mockups';
+import { BrowserFrame, HeroComposite, LiveShot, PhoneShot, ProjectScreen, getWorkScreens } from '../components/Mockups';
 import { DetailModal, type ModalState } from '../components/DetailModal';
 import { CoverArt } from '../components/CoverArt';
 
@@ -153,12 +153,17 @@ function Services({ onOpen }: { onOpen: (m: ModalState) => void }) {
 /* ------------------------------------------------------------------ Work */
 
 export function WorkCard({ p, large = false }: { p: (typeof PROJECTS)[number]; large?: boolean }) {
-  const url = p.liveUrl ? p.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '') : `${p.name} · Android app`;
+  const url =
+    p.platform === 'android'
+      ? `${p.name} · Android app`
+      : p.liveUrl
+        ? p.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')
+        : p.name;
   return (
     <Link href={`/work/${p.slug}`} className={`card${large ? ' card--large' : ''}`}>
       <BrowserFrame url={url}>
         <div className="card__media">
-          {p.screenshot ? (
+          {p.platform === 'web' && p.screenshot ? (
             <img
               className="liveshot"
               src={p.screenshot}
@@ -194,64 +199,76 @@ function Work({ onOpen }: { onOpen: (m: ModalState) => void }) {
             </h2>
           </div>
           <p className="lead">
-            Tap any project to inspect live homepage &amp; inner-page screens, architecture and technical scope.
+            Tap any project to inspect screens, architecture and technical scope.
           </p>
         </div>
 
         <div className="work-compact-grid">
-          {PROJECTS.map((p) => (
-            <button
-              key={p.slug}
-              type="button"
-              className={`work-tap work-tap--${p.slug}`}
-              onClick={() => onOpen({ type: 'project', project: p })}
-              aria-label={`Open ${p.name} project details and screenshots`}
-              data-rv=""
-            >
-              <div className="work-tap__media">
-                {p.screenshot && p.liveUrl ? (
-                  <LiveShot
-                    src={p.screenshot}
-                    url={p.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}
-                    alt={`Live preview of ${p.name}`}
-                  />
-                ) : (
-                  <div className="work-tap__android">
-                    <ProjectScreen slug={p.slug} />
-                  </div>
-                )}
-                {p.secondaryScreenshot && (
-                  <span className="work-tap__screens">
-                    <Layers size={12} aria-hidden="true" />
-                    2 screens
-                  </span>
-                )}
-                {!p.secondaryScreenshot && (
-                  <span className="work-tap__screens">
-                    <Smartphone size={12} aria-hidden="true" />
-                    Android app
-                  </span>
-                )}
-              </div>
+          {PROJECTS.map((p) => {
+            const androidScreens = p.platform === 'android' ? getWorkScreens(p.slug) : [];
+            return (
+              <button
+                key={p.slug}
+                type="button"
+                className={`work-tap work-tap--${p.slug}`}
+                onClick={() => onOpen({ type: 'project', project: p })}
+                aria-label={`Open ${p.name} project details and previews`}
+                data-rv=""
+              >
+                <div className="work-tap__media">
+                  {p.platform === 'web' && p.screenshot && p.liveUrl ? (
+                    <LiveShot
+                      src={p.screenshot}
+                      url={p.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+                      alt={`Live preview of ${p.name}`}
+                    />
+                  ) : androidScreens.length > 0 ? (
+                    <div className="work-tap__android work-tap__phoneshot">
+                      <PhoneShot
+                        src={androidScreens[0]}
+                        alt={`Screenshot of the ${p.name} Android app`}
+                        fallbackSlug={p.slug}
+                      />
+                    </div>
+                  ) : (
+                    <div className="work-tap__android">
+                      <ProjectScreen slug={p.slug} />
+                    </div>
+                  )}
+                  {p.platform === 'android' ? (
+                    <span className="work-tap__screens">
+                      <Smartphone size={12} aria-hidden="true" />
+                      Android app
+                    </span>
+                  ) : (
+                    p.secondaryScreenshot && (
+                      <span className="work-tap__screens">
+                        <Layers size={12} aria-hidden="true" />
+                        2 screens
+                      </span>
+                    )
+                  )}
+                </div>
 
-              <div className="work-tap__body">
-                <p className="work-tap__meta">
-                  <span>{p.number}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{p.type}</span>
-                </p>
-                <h3 className="work-tap__title">{p.name}</h3>
-                <p className="work-tap__summary">{p.summary}</p>
-                <span className="work-tap__cue">
-                  Open project <ChevronRight size={15} aria-hidden="true" />
+                <div className="work-tap__body">
+                  <p className="work-tap__meta">
+                    <span>{p.number}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{p.type}</span>
+                  </p>
+                  <h3 className="work-tap__title">{p.name}</h3>
+                  <p className="work-tap__summary">{p.summary}</p>
+                  <span className="work-tap__cue">
+                    Open project <ChevronRight size={15} aria-hidden="true" />
+                  </span>
+                </div>
+
+                <span className="work-tap__mobile-chevron" aria-hidden="true">
+                  <ChevronRight size={18} />
                 </span>
-              </div>
-
-              <span className="work-tap__mobile-chevron" aria-hidden="true">
-                <ChevronRight size={18} />
-              </span>
-            </button>
-          ))}
+              </button>
+            );
+          })}
         </div>
       </div>
     </section>

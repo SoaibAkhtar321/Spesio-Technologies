@@ -161,6 +161,24 @@ export function getRouteMeta(rawPath: string): RouteMeta {
   const project = pm ? getProject(pm[1]) : undefined;
   if (project) {
     const title = `${project.name} Case Study: ${project.type} | Spesio`;
+    const externalUrl = project.liveUrl ?? project.playStoreUrl;
+    const softwareAppNode =
+      project.platform === 'android' && project.playStoreUrl
+        ? [
+            {
+              '@type': 'SoftwareApplication',
+              '@id': `${canonical}#app`,
+              name: project.name,
+              operatingSystem: 'Android',
+              applicationCategory: 'SocialNetworkingApplication',
+              description: project.summary,
+              url: project.playStoreUrl,
+              downloadUrl: project.playStoreUrl,
+              author: { '@id': ORG_ID },
+              sameAs: project.playStoreUrl,
+            },
+          ]
+        : [];
     return {
       path,
       title,
@@ -183,8 +201,9 @@ export function getRouteMeta(rawPath: string): RouteMeta {
           creator: { '@id': ORG_ID },
           url: canonical,
           ...DATES,
-          ...(project.liveUrl ? { sameAs: project.liveUrl } : {}),
+          ...(externalUrl ? { sameAs: externalUrl } : {}),
         },
+        ...softwareAppNode,
         crumbs([['Home', `${U}/`], ['Work', `${U}/#work`], [project.name, canonical]]),
       ),
     };

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 
 /**
  * Hand-built UI illustrations. They show the kind of things we build
@@ -196,6 +196,41 @@ export function HeroArch() {
   );
 }
 
+/**
+ * Returns optional numbered screenshots discovered in public/work/
+ * (for example public/work/chahat-1.jpg, chahat-2.jpg).
+ * Always returns an empty array when no matching files exist.
+ */
+export function getWorkScreens(slug: string): string[] {
+  if (typeof __WORK_SCREENS__ === 'undefined' || !__WORK_SCREENS__) return [];
+  return __WORK_SCREENS__[slug] ?? [];
+}
+
+/**
+ * Renders a real Android screenshot inside a clean phone frame,
+ * falling back to the original ProjectScreen mockup if the image fails to load.
+ */
+export function PhoneShot({ src, alt, fallbackSlug }: { src: string; alt: string; fallbackSlug: string }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return <ProjectScreen slug={fallbackSlug} />;
+  return (
+    <div className="phoneshot">
+      <div className="phoneshot__frame">
+        <div className="phoneshot__notch" aria-hidden="true" />
+        <img
+          src={src}
+          alt={alt}
+          width={540}
+          height={1170}
+          loading="lazy"
+          decoding="async"
+          onError={() => setFailed(true)}
+        />
+      </div>
+    </div>
+  );
+}
+
 /** Detailed mini screens of each real project for the work section. */
 export function LiveShot({ src, url, alt }: { src: string; url: string; alt: string }) {
   return (
@@ -206,6 +241,66 @@ export function LiveShot({ src, url, alt }: { src: string; url: string; alt: str
 }
 
 export function ProjectScreen({ slug }: { slug: string }) {
+  if (slug === 'chahat')
+    return (
+      <div className="cb ch pscreen" aria-hidden="true">
+        <div className="phone cb__phone ch__phone">
+          <div className="phone__notch" />
+          <p className="phone__title">Discover</p>
+          <div className="ch__card">
+            <span className="ch__avatar" />
+            <div className="ch__card-meta">
+              <b>New connection</b>
+              <small>City filter · Verified</small>
+            </div>
+            <div className="ch__tags">
+              <span>Music</span>
+              <span>Travel</span>
+            </div>
+          </div>
+          <div className="ch__actions">
+            <span>Pass</span>
+            <em>Like</em>
+          </div>
+        </div>
+
+        <div className="phone cb__phone ch__phone is-mid">
+          <div className="phone__notch" />
+          <p className="phone__title">Chahat chat</p>
+          <div className="ch__msg is-in">Hi, saw we both enjoy travel.</div>
+          <div className="ch__msg is-out">Yes! Good to connect here.</div>
+          <div className="ch__voice">
+            <i />
+            <span className="ch__wave">
+              <b style={{ height: '40%' }} />
+              <b style={{ height: '85%' }} />
+              <b style={{ height: '55%' }} />
+              <b style={{ height: '100%' }} />
+              <b style={{ height: '65%' }} />
+              <b style={{ height: '45%' }} />
+            </span>
+            <small>0:14</small>
+          </div>
+          <div className="phone__cta">Private chat</div>
+        </div>
+
+        <div className="phone cb__phone ch__phone">
+          <div className="phone__notch" />
+          <p className="phone__title">Video call</p>
+          <div className="ch__call">
+            <span className="ch__call-main" />
+            <span className="ch__call-pip" />
+            <small className="ch__call-time">04:18</small>
+          </div>
+          <div className="ch__call-bar">
+            <span />
+            <span />
+            <em />
+          </div>
+        </div>
+      </div>
+    );
+
   if (slug === 'property-planet')
     return (
       <BrowserFrame url="propertyplanet.vercel.app" className="pscreen">

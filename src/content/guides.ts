@@ -4,7 +4,7 @@
 
 export const AREAS_PATH = "/areas-we-serve";
 export const CONTENT_PUBLISHED = "2026-11-09";
-export const CONTENT_UPDATED = "2026-11-09";
+export const CONTENT_UPDATED = "2026-11-26";
 
 /* ----------------------------------------------------------- Areas served */
 
