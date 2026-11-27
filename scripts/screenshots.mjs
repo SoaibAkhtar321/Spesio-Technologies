@@ -6,6 +6,7 @@ import { mkdirSync } from 'node:fs';
 const shots = {
   'property-planet': 'https://propertyplanet.vercel.app/',
   'eifa-couture': 'https://eifacouture.com',
+  'mastermind-academy': 'https://mastermind-zc8l.netlify.app/',
 };
 
 mkdirSync('public/work', { recursive: true });

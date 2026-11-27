@@ -29,7 +29,7 @@ export const SITE = {
   /** Dates used for schema dateModified and sitemap lastmod. Change only when content really changes. */
   published: CONTENT_PUBLISHED,
   updated: CONTENT_UPDATED,
-  updatedLabel: '26 November 2026',
+  updatedLabel: '27 November 2026',
   socials: {
     instagram: 'https://instagram.com/spesio_technologies',
     youtube: 'https://youtube.com/@spesiotechnologies',
@@ -346,7 +346,7 @@ export interface Project {
   };
   service: string;
   hue: [string, string];
-  motif: 'map' | 'queue' | 'thread' | 'chat';
+  motif: 'map' | 'queue' | 'thread' | 'chat' | 'academy';
 }
 
 export const PROJECTS: Project[] = [
@@ -518,6 +518,57 @@ export const PROJECTS: Project[] = [
     service: 'android-app-development',
     hue: ['#87A96B', '#2A1F17'],
     motif: 'queue',
+  },
+  {
+    slug: 'mastermind-academy',
+    number: '05',
+    name: 'Mastermind Academy',
+    category: 'Education and coaching',
+    type: 'Business website',
+    platform: 'web',
+    summary: 'A multi-page coaching institute website in Belagavi with course guides, structured SEO and WhatsApp enquiry flows.',
+    overview:
+      'A multi-page website built for Mastermind Academy in Nehru Nagar, Belagavi, presenting online and offline classes across India for Competitive Exam English, Spoken English across four levels, B.E, B.Com and Diploma core subjects, and Classes 6th to 10th across CBSE, ICSE, KVS and State Board. Every course page, faculty profile, FAQ and policy route is pre-rendered with structured data, satellite map directions and direct call and WhatsApp enquiry flows.',
+    challenge:
+      'Parents and students comparing coaching institutes on mobile need clear program details, batch modes, faculty backgrounds and exact timings without friction. The website had to organise four distinct academic tracks cleanly, connect visitors directly to phone or WhatsApp, and expose verified institute facts to both Google Search and AI answer engines.',
+    highlights: [
+      {
+        title: 'Four structured programs',
+        detail: 'Dedicated pages for Competitive Exam English, 4-level Spoken English, B.E, B.Com and Diploma core subjects, and Classes 6th to 10th.',
+      },
+      {
+        title: 'SEO & AI search ready',
+        detail: 'Pre-rendered routes with Schema.org JSON-LD (Course, ItemList, FAQPage, BreadcrumbList), sitemap.xml, robots.txt and llms.txt.',
+      },
+      {
+        title: 'Direct call & WhatsApp',
+        detail: 'One-tap phone numbers, WhatsApp enquiry buttons, daily timings (7:00 AM to 8:30 PM) and Google Maps directions.',
+      },
+      {
+        title: 'Faculty & DPDP pages',
+        detail: 'Individual lecturer profile pages, structured FAQ directory, Privacy Policy, Terms and India DPDP Act 2023 data-rights page.',
+      },
+    ],
+    capabilities: [
+      'Dedicated landing pages for Competitive Exam English, Spoken English (4 levels), Interview Mastery with Personality Skill Development, B.E/B.Com/Diploma core subjects and Classes 6th to 10th',
+      'Faculty overview and individual lecturer profile pages alongside an About page and searchable FAQ directory',
+      'Direct phone, WhatsApp enquiry and interactive Google Maps satellite directions with exact Belagavi centre coordinates and timings',
+      'Technical SEO and AEO setup with Schema.org JSON-LD (Course, ItemList, FAQPage, WebPage, BreadcrumbList), sitemap.xml, robots.txt and llms.txt',
+      'Dedicated compliance routes covering Privacy Policy, Terms and Conditions and DPDP Act data rights',
+      'Fast responsive frontend built with React, TypeScript and Tailwind CSS, hosted as static pages on Netlify',
+    ],
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'SEO & Schema', 'Netlify'],
+    liveUrl: 'https://mastermind-zc8l.netlify.app/',
+    screenshot: '/work/mastermind-academy.jpg',
+    secondaryScreenshot: {
+      src: '/work/mastermind-academy-2.jpg',
+      url: 'mastermind-zc8l.netlify.app/spoken-english-classes-belagavi',
+      label: 'Spoken English course page',
+      alt: 'Second-page screenshot of the Mastermind Academy Spoken English Classes page',
+    },
+    service: 'website-development',
+    hue: ['#E9BF5A', '#0F2A6B'],
+    motif: 'academy',
   },
 ];
 

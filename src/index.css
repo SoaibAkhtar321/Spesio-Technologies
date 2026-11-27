@@ -1877,14 +1877,14 @@ html[data-theme='dark'] .hero__visual {
 }
 @media (min-width: 768px) {
   .work-compact-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
   }
 }
-@media (min-width: 1024px) {
+@media (min-width: 1140px) {
   .work-compact-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
   }
 }
 .work-tap {
@@ -1927,6 +1927,9 @@ html[data-theme='dark'] .hero__visual {
 }
 .work-tap--eifa-couture .work-tap__media {
   background: var(--tint-coral);
+}
+.work-tap--mastermind-academy .work-tap__media {
+  background: var(--tint-sun);
 }
 .work-tap__media .pscreen {
   width: 100%;
@@ -2126,7 +2129,7 @@ html[data-theme='dark'] .hero__visual {
     font-size: 10px;
   }
   .work-tap__body {
-    padding: 12px 14px 14px;
+    padding: 11px 12px 13px;
     gap: 4px;
     flex: 1;
     display: flex;

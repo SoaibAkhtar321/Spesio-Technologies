@@ -61,12 +61,12 @@ const HERO_PAIRS: HeroPair[] = [
     appHref: '/work/campusbite',
   },
   {
-    id: 'chat-ops',
-    tab: 'Chat & Ops',
-    webTitle: 'Eifa Couture',
-    webUrl: 'eifacouture.com/women',
-    webImg: '/work/eifa-couture-2.jpg',
-    webHref: '/work/eifa-couture',
+    id: 'academy-ops',
+    tab: 'Academy & Ops',
+    webTitle: 'Mastermind Academy',
+    webUrl: 'mastermind-zc8l.netlify.app',
+    webImg: '/work/mastermind-academy.jpg',
+    webHref: '/work/mastermind-academy',
     appTitle: 'CampusBite',
     appTag: 'Shopkeeper panel',
     appImg: '/work/campusbite-3.jpg',
@@ -470,6 +470,28 @@ export function ProjectScreen({ slug }: { slug: string }) {
                 <i className="short" />
               </div>
             ))}
+          </div>
+        </div>
+      </BrowserFrame>
+    );
+  if (slug === 'mastermind-academy')
+    return (
+      <BrowserFrame url="mastermind-zc8l.netlify.app" className="pscreen">
+        <div className="ec">
+          <div className="ec__nav">
+            <span>Programs</span>
+            <span>About</span>
+            <b>MASTERMIND ACADEMY</b>
+            <span>Lecturers</span>
+            <span>Contact</span>
+          </div>
+          <div className="ec__hero">
+            <div>
+              <small>Nehru Nagar, Belagavi · Online &amp; Offline</small>
+              <p>Competitive &amp; Spoken English</p>
+              <em>Enquire now</em>
+            </div>
+            <span className="ec__motif" />
           </div>
         </div>
       </BrowserFrame>

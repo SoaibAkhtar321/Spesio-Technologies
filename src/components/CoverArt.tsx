@@ -22,6 +22,7 @@ export function CoverArt({ project }: { project: Project }) {
         {project.motif === 'queue' && <QueueMotif accent={accent} />}
         {project.motif === 'thread' && <ThreadMotif accent={accent} />}
         {project.motif === 'chat' && <ChatMotif accent={accent} />}
+        {project.motif === 'academy' && <AcademyMotif accent={accent} />}
       </svg>
     </div>
   );
@@ -167,6 +168,31 @@ function ThreadMotif({ accent }: { accent: string }) {
           <circle key={i} cx={Math.cos((i * Math.PI) / 6) * 175} cy={Math.sin((i * Math.PI) / 6) * 175} r="4" fill={accent} />
         ))}
       </g>
+    </g>
+  );
+}
+
+function AcademyMotif({ accent }: { accent: string }) {
+  return (
+    <g>
+      {[240, 180, 120].map((r, i) => (
+        <circle
+          key={r}
+          cx="540"
+          cy="310"
+          r={r}
+          fill="none"
+          stroke={accent}
+          strokeOpacity={0.12 + i * 0.08}
+          strokeDasharray="4 8"
+        />
+      ))}
+      <rect x="420" y="190" width="240" height="240" rx="22" fill="#091942" stroke={accent} strokeOpacity="0.65" />
+      <rect x="454" y="232" width="172" height="14" rx="7" fill={accent} fillOpacity="0.85" />
+      <rect x="454" y="264" width="132" height="10" rx="5" fill="#efece6" fillOpacity="0.45" />
+      <rect x="454" y="288" width="154" height="10" rx="5" fill="#efece6" fillOpacity="0.28" />
+      <rect x="454" y="328" width="76" height="30" rx="8" fill={accent} fillOpacity="0.9" />
+      <rect x="542" y="328" width="84" height="30" rx="8" fill="#efece6" fillOpacity="0.14" stroke="#efece6" strokeOpacity="0.3" />
     </g>
   );
 }
