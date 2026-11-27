@@ -56,17 +56,6 @@ function Hero() {
         </div>
 
         <div className="hero__visual" data-rv="">
-          <div className="hero__photo-card" aria-hidden="true">
-            <img
-              src={HERO.heroImage}
-              alt="Spesio Technologies studio workspace"
-              width={1600}
-              height={900}
-              loading="eager"
-              decoding="async"
-            />
-            <span className="hero__photo-cap">Built directly with the engineer · Full code handover</span>
-          </div>
           <div className="hero__composite-wrap">
             <HeroComposite />
           </div>

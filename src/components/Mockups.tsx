@@ -1,9 +1,9 @@
 import { useState, type ReactNode } from 'react';
+import { Link } from '../router';
 
 /**
- * Hand-built UI illustrations. They show the kind of things we build
- * (a website, an Android app, an enquiry landing in your inbox) using
- * our own projects as subject matter. No stock or AI imagery.
+ * Product showcase frames and UI illustrations built around real projects
+ * delivered by Spesio Technologies.
  */
 
 export function BrowserFrame({ url, children, className = '' }: { url: string; children: ReactNode; className?: string }) {
@@ -22,93 +22,127 @@ export function BrowserFrame({ url, children, className = '' }: { url: string; c
   );
 }
 
-/** Hero composite: website, Android app, admin dashboard and incoming enquiry working together across all screen sizes. */
-export function HeroComposite() {
-  return (
-    <div className="composite" role="img" aria-label="Illustration of a business website, an Android app, an admin dashboard and an enquiry notification built by Spesio Technologies">
-      <div className="composite__top">
-        <BrowserFrame url="yourbusiness.com" className="composite__browser">
-          <div className="gsite">
-            <div className="gsite__nav">
-              <span className="gsite__logo" />
-              <span>Home</span>
-              <span>Services</span>
-              <span>About</span>
-              <em>Contact</em>
-            </div>
-            <div className="gsite__hero">
-              <div>
-                <p className="gsite__h">
-                  Your business,
-                  <br />
-                  <i>built</i> for growth.
-                </p>
-                <span className="gsite__p" />
-                <span className="gsite__p short" />
-                <div className="gsite__btns">
-                  <em>Start a project</em>
-                  <span>Our work</span>
-                </div>
-              </div>
-              <div className="gsite__img">
-                <span className="sun" />
-                <span className="hill h1" />
-                <span className="hill h2" />
-              </div>
-            </div>
-            <div className="gsite__cards">
-              {['Fast', 'Secure', 'Mobile ready'].map((t, i) => (
-                <div key={t}>
-                  <span className={`gsite__icon c${i}`} />
-                  <b>{t}</b>
-                  <span className="gsite__p" />
-                </div>
-              ))}
-            </div>
-          </div>
-        </BrowserFrame>
+interface HeroPair {
+  id: string;
+  tab: string;
+  webTitle: string;
+  webUrl: string;
+  webImg: string;
+  webHref: string;
+  appTitle: string;
+  appTag: string;
+  appImg: string;
+  appHref: string;
+}
 
-        <div className="phone composite__phone" aria-hidden="true">
-          <div className="phone__notch" />
-          <p className="phone__title">Orders</p>
-          {[0, 1, 2].map((i) => (
-            <div key={i} className="gapp__row">
-              <span className={`gapp__img c${i}`} />
-              <span className="gapp__lines">
-                <i />
-                <i className="short" />
-              </span>
-              <em className={i === 0 ? 'new' : ''}>{i === 0 ? 'New' : 'Done'}</em>
-            </div>
+const HERO_PAIRS: HeroPair[] = [
+  {
+    id: 'store-dating',
+    tab: 'Store & Dating',
+    webTitle: 'Eifa Couture',
+    webUrl: 'eifacouture.com',
+    webImg: '/work/eifa-couture.jpg',
+    webHref: '/work/eifa-couture',
+    appTitle: 'Chahat',
+    appTag: 'Android dating app',
+    appImg: '/work/chahat-1.jpg',
+    appHref: '/work/chahat',
+  },
+  {
+    id: 'property-slots',
+    tab: 'Property & Slots',
+    webTitle: 'Property Planet',
+    webUrl: 'propertyplanet.vercel.app',
+    webImg: '/work/property-planet.jpg',
+    webHref: '/work/property-planet',
+    appTitle: 'CampusBite',
+    appTag: 'Slot-based ordering',
+    appImg: '/work/campusbite-2.jpg',
+    appHref: '/work/campusbite',
+  },
+  {
+    id: 'chat-ops',
+    tab: 'Chat & Ops',
+    webTitle: 'Eifa Couture',
+    webUrl: 'eifacouture.com/women',
+    webImg: '/work/eifa-couture-2.jpg',
+    webHref: '/work/eifa-couture',
+    appTitle: 'CampusBite',
+    appTag: 'Shopkeeper panel',
+    appImg: '/work/campusbite-3.jpg',
+    appHref: '/work/campusbite',
+  },
+];
+
+/** Hero showcase: layered live desktop browser and real Android phone preview of shipped client work. */
+export function HeroComposite() {
+  const [activeIdx, setActiveIdx] = useState(0);
+  const active = HERO_PAIRS[activeIdx] ?? HERO_PAIRS[0];
+
+  return (
+    <div className="hstage" aria-label="Live preview of websites and Android apps built by Spesio Technologies">
+      <div className="hstage__bar">
+        <span className="hstage__eyebrow">Shipped work · Web + Android</span>
+        <div className="hstage__tabs" role="tablist" aria-label="Switch hero product preview">
+          {HERO_PAIRS.map((pair, i) => (
+            <button
+              key={pair.id}
+              type="button"
+              role="tab"
+              aria-selected={activeIdx === i}
+              className={`hstage__tab${activeIdx === i ? ' is-active' : ''}`}
+              onClick={() => setActiveIdx(i)}
+            >
+              {pair.tab}
+            </button>
           ))}
-          <div className="phone__cta">Track order</div>
         </div>
       </div>
 
-      <div className="composite__bottom" aria-hidden="true">
-        <div className="dash composite__dash">
-          <div className="dash__head">
-            <b>Admin dashboard</b>
-            <small>This week</small>
-          </div>
-          <div className="dash__bars">
-            {[38, 52, 46, 70, 62, 84, 76].map((h, i) => (
-              <i key={i} style={{ height: `${h}%` }} />
-            ))}
-          </div>
-        </div>
+      <div className="hstage__canvas">
+        <Link href={active.webHref} className="hstage__browser-link" aria-label={`View ${active.webTitle} web case study`}>
+          <BrowserFrame url={active.webUrl} className="hstage__browser">
+            <img
+              src={active.webImg}
+              alt={`${active.webTitle} website screenshot`}
+              width={1440}
+              height={900}
+              loading="eager"
+              decoding="async"
+            />
+          </BrowserFrame>
+        </Link>
 
-        <div className="toast composite__toast">
-          <span className="toast__icon">
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-              <path d="M2 4h12v8H2zM2 4l6 5 6-5" stroke="currentColor" strokeWidth="1.4" />
-            </svg>
-          </span>
+        <Link href={active.appHref} className="hstage__phone-link" aria-label={`View ${active.appTitle} Android app case study`}>
+          <div className="hstage__phone">
+            <div className="hstage__phone-notch" aria-hidden="true" />
+            <img
+              src={active.appImg}
+              alt={`${active.appTitle} ${active.appTag} screen`}
+              width={540}
+              height={1170}
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+        </Link>
+      </div>
+
+      <div className="hstage__foot">
+        <Link href={active.webHref} className="hstage__chip">
+          <span className="hstage__dot hstage__dot--web" aria-hidden="true" />
           <span>
-            <b>New enquiry</b>
-            <small>From your website · Reply today</small>
+            <small>Website</small>
+            <strong>{active.webTitle}</strong>
           </span>
-        </div>
+        </Link>
+        <Link href={active.appHref} className="hstage__chip">
+          <span className="hstage__dot hstage__dot--app" aria-hidden="true" />
+          <span>
+            <small>{active.appTag}</small>
+            <strong>{active.appTitle}</strong>
+          </span>
+        </Link>
       </div>
     </div>
   );

@@ -226,56 +226,47 @@ export function DetailModal({ modal, onClose }: DetailModalProps) {
                     )}
                   </div>
                 ) : androidScreens.length > 0 && activeAndroidShot ? (
-                  <div className="dmodal-gallery">
-                    {androidScreens.length > 1 && (
-                      <div className="dmodal-shot-bar" role="tablist" aria-label="App screenshots">
-                        {androidScreens.map((src, i) => {
-                          const label = modal.project.screenLabels?.[i];
-                          return (
-                            <button
-                              key={src}
-                              type="button"
-                              role="tab"
-                              aria-selected={androidShotIdx === i}
-                              onClick={() => setAndroidShotIdx(i)}
-                            >
-                              <Layers size={14} aria-hidden="true" />
-                              {label ? `${String(i + 1).padStart(2, '0')} · ${label}` : `Screen ${String(i + 1).padStart(2, '0')}`}
-                            </button>
-                          );
-                        })}
+                  <div className="dmodal-gallery dmodal-gallery--android">
+                    <div className="dmodal-android-stage">
+                      <div className="dmodal-mockup dmodal-mockup--phone">
+                        <PhoneShot
+                          src={activeAndroidShot}
+                          alt={`${modal.project.name} Android app screen: ${modal.project.screenLabels?.[androidShotIdx] ?? `Screen ${androidShotIdx + 1}`}`}
+                          fallbackSlug={modal.project.slug}
+                        />
                       </div>
-                    )}
-                    <div className="dmodal-mockup dmodal-mockup--phone">
-                      <PhoneShot
-                        src={activeAndroidShot}
-                        alt={`${modal.project.name} Android app screen: ${modal.project.screenLabels?.[androidShotIdx] ?? `Screen ${androidShotIdx + 1}`}`}
-                        fallbackSlug={modal.project.slug}
-                      />
+                      {androidScreens.length > 1 && (
+                        <div className="dmodal-android-rail">
+                          <span className="label">App screens ({androidScreens.length})</span>
+                          <div className="dmodal-phone-thumbs" role="tablist" aria-label="All app screens">
+                            {androidScreens.map((src, i) => {
+                              const label = modal.project.screenLabels?.[i] ?? `Screen ${i + 1}`;
+                              return (
+                                <button
+                                  key={src}
+                                  type="button"
+                                  role="tab"
+                                  aria-selected={androidShotIdx === i}
+                                  className={`dmodal-phone-thumb${androidShotIdx === i ? ' is-active' : ''}`}
+                                  onClick={() => setAndroidShotIdx(i)}
+                                >
+                                  <img
+                                    src={src}
+                                    alt={`${modal.project.name} preview: ${label}`}
+                                    width={140}
+                                    height={298}
+                                  />
+                                  <span>
+                                    <strong>{String(i + 1).padStart(2, '0')}</strong>
+                                    {label}
+                                  </span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
                     </div>
-                    {androidScreens.length > 1 && (
-                      <div className="dmodal-phone-thumbs" aria-label="All app screens">
-                        {androidScreens.map((src, i) => {
-                          const label = modal.project.screenLabels?.[i] ?? `Screen ${i + 1}`;
-                          return (
-                            <button
-                              key={src}
-                              type="button"
-                              className={`dmodal-phone-thumb${androidShotIdx === i ? ' is-active' : ''}`}
-                              onClick={() => setAndroidShotIdx(i)}
-                            >
-                              <img
-                                src={src}
-                                alt={`${modal.project.name} preview: ${label}`}
-                                width={140}
-                                height={280}
-                              />
-                              <span>{label}</span>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    )}
                   </div>
                 ) : (
                   <div className="dmodal-mockup">
