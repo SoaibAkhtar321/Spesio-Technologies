@@ -242,7 +242,7 @@ export function getRouteMeta(rawPath: string): RouteMeta {
             })),
           },
         },
-        crumbs([['Home', `${U}/`], ['Services', `${U}/#services`], [service.seoTitle, canonical]]),
+        crumbs([['Home', `${U}/`], ['Services', `${U}/services`], [service.seoTitle, canonical]]),
         {
           '@type': 'WebPage',
           '@id': `${canonical}#webpage`,
@@ -410,45 +410,3 @@ export function getRouteMeta(rawPath: string): RouteMeta {
   };
 }
 
-// ---- Browser side -------------------------------------------------------
-
-function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
-  let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
-  if (!el) {
-    el = document.createElement('meta');
-    el.setAttribute(attr, key);
-    document.head.appendChild(el);
-  }
-  el.setAttribute('content', content);
-}
-
-/** Keeps <head> in sync after client-side navigation. */
-export function applyMeta(meta: RouteMeta) {
-  document.title = meta.title;
-  upsertMeta('name', 'description', meta.description);
-  upsertMeta('name', 'robots', meta.noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1');
-  upsertMeta('property', 'og:title', meta.title);
-  upsertMeta('property', 'og:description', meta.description);
-  upsertMeta('property', 'og:url', meta.canonical);
-  upsertMeta('property', 'og:type', meta.ogType);
-  upsertMeta('property', 'og:image', meta.ogImage);
-  upsertMeta('name', 'twitter:title', meta.title);
-  upsertMeta('name', 'twitter:description', meta.description);
-  upsertMeta('name', 'twitter:image', meta.ogImage);
-
-  let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-  if (!link) {
-    link = document.createElement('link');
-    link.rel = 'canonical';
-    document.head.appendChild(link);
-  }
-  link.href = meta.canonical;
-
-  document.head.querySelectorAll('script[type="application/ld+json"]').forEach((n) => n.remove());
-  meta.jsonLd.forEach((data) => {
-    const s = document.createElement('script');
-    s.type = 'application/ld+json';
-    s.textContent = JSON.stringify(data);
-    document.head.appendChild(s);
-  });
-}

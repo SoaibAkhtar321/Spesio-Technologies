@@ -5,5 +5,6 @@ Location: Greater Noida, India
 Contact: spesiotechnologies [at] gmail.com
 
 /* SITE */
-Stack: React, TypeScript, Vite, WebGL
-Rendering: static prerender + hydration on Vercel
+Stack: Next.js, React, TypeScript
+Rendering: Static Site Generation (App Router) on Vercel
+

@@ -16,4 +16,5 @@ for (const [slug, url] of Object.entries(shots)) {
   console.log(`Capturing ${url} -> ${out}`);
   execSync(`npx -y playwright@1.49.1 screenshot --viewport-size=1440,900 --wait-for-timeout=4000 "${url}" "${out}"`, { stdio: 'inherit' });
 }
-console.log('Done. Rebuild with: npm run build:site');
+console.log('Done. Rebuild with: npm run build');
+
