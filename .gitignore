@@ -12,4 +12,4 @@ data/enquiries-fallback.json
 .playwright-cli/
 next-env.d.ts
 tsconfig.tsbuildinfo
-
+public/assets/aistudio/
