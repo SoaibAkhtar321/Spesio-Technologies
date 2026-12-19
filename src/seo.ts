@@ -160,7 +160,8 @@ export function getRouteMeta(rawPath: string): RouteMeta {
   const pm = path.match(/^\/work\/([^/]+)$/);
   const project = pm ? getProject(pm[1]) : undefined;
   if (project) {
-    const title = `${project.name} Case Study: ${project.type} | Spesio`;
+    const title = project.seoTitle ?? `${project.name} Case Study: ${project.type} | Spesio`;
+    const description = project.seoDescription ?? `${project.summary} Built by Spesio Technologies.`;
     const externalUrl = project.liveUrl ?? project.playStoreUrl;
     const softwareAppNode =
       project.platform === 'android' && project.playStoreUrl
@@ -182,7 +183,7 @@ export function getRouteMeta(rawPath: string): RouteMeta {
     return {
       path,
       title,
-      description: `${project.summary} Built by Spesio Technologies.`,
+      description,
       canonical,
       ogImage: og(`work-${project.slug}`),
       ogType: 'article',
@@ -199,6 +200,7 @@ export function getRouteMeta(rawPath: string): RouteMeta {
           genre: project.category,
           keywords: project.stack.join(', '),
           creator: { '@id': ORG_ID },
+          image: og(`work-${project.slug}`),
           url: canonical,
           ...DATES,
           ...(externalUrl ? { sameAs: externalUrl } : {}),

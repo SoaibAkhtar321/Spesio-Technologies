@@ -45,7 +45,7 @@ const HERO_PAIRS: HeroPair[] = [
   },
   {
     id: 'academy-ops',
-    tab: 'Academy & Ops',
+    tab: 'Academy',
     webTitle: 'Mastermind Academy',
     webUrl: 'mastermind-zc8l.netlify.app',
     webImg: '/work/mastermind-academy.jpg',
@@ -54,6 +54,18 @@ const HERO_PAIRS: HeroPair[] = [
     appTag: 'Shopkeeper panel',
     appImg: '/work/campusbite-3.jpg',
     appHref: '/work/campusbite',
+  },
+  {
+    id: 'b2b-wholesale',
+    tab: 'B2B',
+    webTitle: 'MK Traders',
+    webUrl: 'mktraders.cc',
+    webImg: '/assets/aistudio/image_e8e6833e.png',
+    webHref: '/work/mk-traders',
+    appTitle: 'Chahat',
+    appTag: 'Android dating app',
+    appImg: '/work/chahat-1.jpg',
+    appHref: '/work/chahat',
   },
 ];
 

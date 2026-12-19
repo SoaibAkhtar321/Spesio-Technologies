@@ -3,7 +3,8 @@
 import { useState, type ReactNode } from 'react';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
-import { ChevronRight, Layers, Smartphone } from 'lucide-react';
+import Link from 'next/link';
+import { ChevronRight, ExternalLink, Layers, Smartphone } from 'lucide-react';
 import { getWorkScreens } from '@/lib/work-screens';
 import { LiveShot, ProjectScreen } from './Mockups';
 import { PhoneShot, PhoneTrio } from './MockupsClient';
@@ -26,11 +27,16 @@ export interface HomeProjectCard {
   slug: string;
   number: string;
   name: string;
+  category: string;
   type: string;
   platform: 'web' | 'android';
   summary: string;
+  stack: string[];
+  credit?: string;
   screenshot?: string;
   liveUrl?: string;
+  playStoreUrl?: string;
+  thumbnailLabel?: string;
   hasSecondaryScreenshot: boolean;
   screenLabels?: string[];
 }
@@ -123,76 +129,100 @@ export function HomeInteractive({
           <div className="work-compact-grid">
             {projects.map((p) => {
               const androidScreens = p.platform === 'android' ? getWorkScreens(p.slug) : [];
+              const liveHref = p.liveUrl ?? p.playStoreUrl;
+              const liveLabel = p.liveUrl ? 'Visit Live Website' : 'Google Play';
+              const stackLine = p.stack.slice(0, 6).join(' · ');
               return (
-                <button
+                <article
                   key={p.slug}
-                  type="button"
                   className={`work-tap work-tap--${p.slug}`}
-                  onClick={() => setModal({ type: 'project', slug: p.slug })}
-                  aria-label={`Open ${p.name} project details and previews`}
                   data-rv=""
                 >
-                  <div className="work-tap__media">
-                    {p.platform === 'web' && p.screenshot && p.liveUrl ? (
-                      <LiveShot
-                        src={p.screenshot}
-                        url={p.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}
-                        alt={`Live preview of ${p.name}`}
-                      />
-                    ) : androidScreens.length >= 3 ? (
-                      <div className="work-tap__android work-tap__trio">
-                        <PhoneTrio
-                          screens={androidScreens}
-                          name={p.name}
-                          labels={p.screenLabels}
-                          fallbackSlug={p.slug}
+                  <button
+                    type="button"
+                    className="work-tap__hit"
+                    onClick={() => setModal({ type: 'project', slug: p.slug })}
+                    aria-label={`Open ${p.name} project details and previews`}
+                  >
+                    <div className="work-tap__media">
+                      {p.platform === 'web' && p.screenshot && p.liveUrl ? (
+                        <LiveShot
+                          src={p.screenshot}
+                          url={p.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+                          alt={p.thumbnailLabel ?? `Preview of ${p.name}`}
                         />
-                      </div>
-                    ) : androidScreens.length > 0 ? (
-                      <div className="work-tap__android work-tap__phoneshot">
-                        <PhoneShot
-                          src={androidScreens[0]}
-                          alt={`Screenshot of the ${p.name} Android app`}
-                          fallbackSlug={p.slug}
-                        />
-                      </div>
-                    ) : (
-                      <div className="work-tap__android">
-                        <ProjectScreen slug={p.slug} />
-                      </div>
-                    )}
-                    {p.platform === 'android' ? (
-                      <span className="work-tap__screens">
-                        <Smartphone size={12} aria-hidden="true" />
-                        {p.type}
-                      </span>
-                    ) : (
-                      p.hasSecondaryScreenshot && (
+                      ) : androidScreens.length >= 3 ? (
+                        <div className="work-tap__android work-tap__trio">
+                          <PhoneTrio
+                            screens={androidScreens}
+                            name={p.name}
+                            labels={p.screenLabels}
+                            fallbackSlug={p.slug}
+                          />
+                        </div>
+                      ) : androidScreens.length > 0 ? (
+                        <div className="work-tap__android work-tap__phoneshot">
+                          <PhoneShot
+                            src={androidScreens[0]}
+                            alt={`Screenshot of the ${p.name} Android app`}
+                            fallbackSlug={p.slug}
+                          />
+                        </div>
+                      ) : (
+                        <div className="work-tap__android">
+                          <ProjectScreen slug={p.slug} />
+                        </div>
+                      )}
+                      {p.platform === 'android' ? (
                         <span className="work-tap__screens">
-                          <Layers size={12} aria-hidden="true" />
-                          2 screens
+                          <Smartphone size={12} aria-hidden="true" />
+                          {p.type}
                         </span>
-                      )
+                      ) : (
+                        p.hasSecondaryScreenshot && (
+                          <span className="work-tap__screens">
+                            <Layers size={12} aria-hidden="true" />
+                            2 screens
+                          </span>
+                        )
+                      )}
+                    </div>
+
+                    <div className="work-tap__body">
+                      <p className="work-tap__meta">
+                        <span>{p.number}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{p.category}</span>
+                      </p>
+                      <h3 className="work-tap__title">{p.name}</h3>
+                      <p className="work-tap__summary">{p.summary}</p>
+                      <p className="work-tap__stack">{stackLine}</p>
+                      <p className="work-tap__agency">Spesio Technologies</p>
+                    </div>
+
+                    <span className="work-tap__mobile-chevron" aria-hidden="true">
+                      <ChevronRight size={18} />
+                    </span>
+                  </button>
+
+                  <div className="work-tap__actions">
+                    <Link href={`/work/${p.slug}`} className="work-tap__link">
+                      View Case Study
+                      <ChevronRight size={14} aria-hidden="true" />
+                    </Link>
+                    {liveHref && (
+                      <a
+                        href={liveHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="work-tap__link work-tap__link--ext"
+                      >
+                        {liveLabel}
+                        <ExternalLink size={12} aria-hidden="true" />
+                      </a>
                     )}
                   </div>
-
-                  <div className="work-tap__body">
-                    <p className="work-tap__meta">
-                      <span>{p.number}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{p.type}</span>
-                    </p>
-                    <h3 className="work-tap__title">{p.name}</h3>
-                    <p className="work-tap__summary">{p.summary}</p>
-                    <span className="work-tap__cue">
-                      Open project <ChevronRight size={15} aria-hidden="true" />
-                    </span>
-                  </div>
-
-                  <span className="work-tap__mobile-chevron" aria-hidden="true">
-                    <ChevronRight size={18} />
-                  </span>
-                </button>
+                </article>
               );
             })}
           </div>

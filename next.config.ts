@@ -41,6 +41,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: '/work', destination: '/#work', permanent: true },
+      { source: '/projects/mk-traders', destination: '/work/mk-traders', permanent: true },
       { source: '/services/web-development', destination: '/services/website-development', permanent: true },
       { source: '/services/custom-software', destination: '/services/web-app-development', permanent: true },
       { source: '/privacy', destination: '/privacy-policy', permanent: true },

@@ -261,6 +261,28 @@ export function ProjectScreen({ slug }: { slug: string }) {
         </div>
       </BrowserFrame>
     );
+  if (slug === 'mk-traders')
+    return (
+      <BrowserFrame url="mktraders.cc" className="pscreen">
+        <div className="ec">
+          <div className="ec__nav">
+            <span>Rice &amp; Honey</span>
+            <span>Spices</span>
+            <b>MK TRADERS</b>
+            <span>Clothing</span>
+            <span>Hardware</span>
+          </div>
+          <div className="ec__hero">
+            <div>
+              <small>Multi-Category B2B Marketplace</small>
+              <p>Retail &amp; Wholesale Supply</p>
+              <em>Browse 6 categories</em>
+            </div>
+            <span className="ec__motif" />
+          </div>
+        </div>
+      </BrowserFrame>
+    );
   return (
     <div className="cb pscreen" aria-hidden="true">
       <div className="phone cb__phone">

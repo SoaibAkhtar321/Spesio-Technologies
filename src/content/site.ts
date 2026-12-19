@@ -317,6 +317,12 @@ export const getService = (slug: string) => SERVICES.find((s) => s.slug === slug
 
 /* ---------------------------------------------------------------- Work */
 
+export interface ProjectCapabilityGroup {
+  icon: 'grid' | 'book' | 'shield' | 'users' | 'credit-card';
+  title: string;
+  items: string[];
+}
+
 export interface Project {
   slug: string;
   number: string;
@@ -327,15 +333,38 @@ export interface Project {
   summary: string;
   overview: string;
   challenge: string;
+  /** Optional custom SEO title and description overriding default templates. */
+  seoTitle?: string;
+  seoDescription?: string;
+  /** Optional custom hero headline and lead copy for flagship case studies. */
+  heroTitle?: string;
+  heroLead?: string;
+  /** Optional brand emblem image displayed on the case study hero. */
+  emblem?: string;
+  /** Optional agency tagline displayed alongside developed-by attribution. */
+  tagline?: string;
   highlights?: { title: string; detail: string }[];
+  capabilityGroups?: ProjectCapabilityGroup[];
+  challenges?: string[];
+  solutions?: string[];
   capabilities: string[];
   stack: string[];
   credit?: string;
   liveUrl?: string;
   playStoreUrl?: string;
+  /** Optional label for primary visual when it is a hero brand visual rather than a browser screenshot. */
+  thumbnailLabel?: string;
+  /** Enable interactive live iframe website preview on the case study page. */
+  enableLivePreview?: boolean;
+  livePreviewNote?: string;
+  /** Optional custom final CTA block on the case study page. */
+  finalCta?: {
+    heading: string;
+    body: string;
+  };
   /** Optional descriptive labels for numbered Android screenshots (public/work/<slug>-1.jpg, etc.). */
   screenLabels?: string[];
-  /** Primary homepage screenshot of the live site, captured with `npm run screenshots`. */
+  /** Primary homepage screenshot or hero visual of the live site. */
   screenshot?: string;
   /** Additional inner-page screenshot showing a second live view of the platform. */
   secondaryScreenshot?: {
@@ -346,7 +375,7 @@ export interface Project {
   };
   service: string;
   hue: [string, string];
-  motif: 'map' | 'queue' | 'thread' | 'chat' | 'academy';
+  motif: 'map' | 'queue' | 'thread' | 'chat' | 'academy' | 'marketplace';
 }
 
 export const PROJECTS: Project[] = [
@@ -569,6 +598,134 @@ export const PROJECTS: Project[] = [
     service: 'website-development',
     hue: ['#E9BF5A', '#0F2A6B'],
     motif: 'academy',
+  },
+  {
+    slug: 'mk-traders',
+    number: '06',
+    name: 'MK Traders',
+    category: 'E-commerce & B2B Marketplace',
+    type: 'B2B Marketplace / E-commerce',
+    platform: 'web',
+    seoTitle: 'MK Traders Case Study | B2B Marketplace Development | Spesio Technologies',
+    seoDescription:
+      'Explore how Spesio Technologies developed MK Traders, a custom B2B wholesale marketplace featuring product catalogues, category management, responsive shopping experiences, and modern cloud infrastructure.',
+    heroTitle: 'MK Traders: A Digital Marketplace Built for Wholesale Commerce.',
+    heroLead:
+      'A modern B2B marketplace engineered to simplify product discovery, catalogue management, and wholesale business interactions.',
+    emblem: '/work/mk-traders-emblem.jpg',
+    tagline: 'WE BUILD. YOU GROW.',
+    summary:
+      'A custom-built wholesale marketplace connecting businesses with diverse product categories through a modern digital shopping experience.',
+    overview:
+      'MK Traders required a professional digital platform where customers could explore multiple wholesale product categories and discover products through an organised catalogue. Spesio Technologies developed a custom marketplace experience combining a customer-facing storefront with structured administrative product and catalogue management.',
+    challenge:
+      'Bringing six distinct wholesale categories into a single digital marketplace required clear taxonomy, scalable catalogue architecture, responsive browsing across devices, and a maintainable backend deployed on modern cloud infrastructure.',
+    capabilityGroups: [
+      {
+        icon: 'grid',
+        title: 'Multi-category marketplace',
+        items: [
+          'Rice and grains',
+          'Honey',
+          'Spices and masala',
+          'Clothing',
+          'Copper and brass',
+          'Gate hardware',
+        ],
+      },
+      {
+        icon: 'book',
+        title: 'Product catalogue',
+        items: [
+          'Product discovery across divisions',
+          'Product detail pages',
+          'Product images stored on Cloudflare R2',
+          'Category-based browsing',
+        ],
+      },
+      {
+        icon: 'shield',
+        title: 'Administrative management',
+        items: [
+          'Product management workflows',
+          'Category management',
+          'Catalogue administration',
+          'Media and image management',
+        ],
+      },
+      {
+        icon: 'users',
+        title: 'Customer experience',
+        items: [
+          'Responsive storefront with multi-currency display',
+          'Search and product discovery',
+          'Wishlist and shopping cart functionality',
+          'Customer authentication (Sign In)',
+          'Bulk purchase enquiries and WhatsApp trade desk',
+        ],
+      },
+      {
+        icon: 'credit-card',
+        title: 'Commerce infrastructure',
+        items: [
+          'Payment integration architecture prepared for gateway activation',
+          'Order and checkout workflows',
+          'Secure Supabase-backed backend integration',
+        ],
+      },
+    ],
+    challenges: [
+      'Organising multiple wholesale product categories from food commodities to apparel and gate hardware',
+      'Building a scalable product catalogue ready for ongoing stock expansion',
+      'Creating an accessible administrative experience for managing listings and media',
+      'Supporting responsive retail and wholesale shopping experiences across devices',
+      'Establishing secure backend data storage and global edge deployment infrastructure',
+    ],
+    solutions: [
+      'Custom marketplace architecture built with Next.js, React, and TypeScript',
+      'Structured category and product management backing six core wholesale divisions',
+      'Dedicated administrative workflows separating storefront browsing from catalogue operations',
+      'Responsive frontend implementation with search, wishlist, cart, and bulk enquiry flows',
+      'Supabase-backed data infrastructure paired with Cloudflare R2 object storage',
+      'Cloudflare Workers deployment architecture powered by OpenNext',
+    ],
+    capabilities: [
+      'Multi-category wholesale marketplace spanning Rice & Grains, Honey, Spices & Masala, Clothing, Copper & Brass, and Gate Hardware',
+      'Organised product catalogue with category browsing, product detail pages, and Cloudflare R2 media delivery',
+      'Responsive storefront with search, wishlist, shopping cart, customer authentication, and multi-currency selection',
+      'Dedicated bulk purchase enquiry and WhatsApp trade-desk flows for wholesale buyers',
+      'Administrative product, category, catalogue, and image management architecture',
+      'Payment integration architecture, checkout workflows, and secure Supabase backend integration',
+      'Edge deployment on Cloudflare Workers using OpenNext',
+    ],
+    stack: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Supabase',
+      'Cloudflare Workers',
+      'Cloudflare R2',
+      'OpenNext',
+    ],
+    credit: 'Developed by Spesio Technologies.',
+    liveUrl: 'https://mktraders.cc',
+    screenshot: '/assets/aistudio/image_e8e6833e.png',
+    secondaryScreenshot: {
+      src: '/assets/aistudio/image_ba15e5e0.png',
+      url: 'mktraders.cc/about',
+      label: 'About Us & physical shop',
+      alt: 'Screenshot of the MK Traders About Us page showcasing their physical trading shop in Rampur, Uttar Pradesh',
+    },
+    enableLivePreview: true,
+    livePreviewNote:
+      'Interactive live embed of https://mktraders.cc (switch between Desktop, Mobile, or static Screenshot). Payment checkout providers remain subject to final merchant activation.',
+    finalCta: {
+      heading: "Have a Business Idea? Let's Build Something Powerful.",
+      body: 'From business websites to advanced digital marketplaces, Spesio Technologies turns ideas into practical digital products.',
+    },
+    service: 'website-development',
+    hue: ['#C9A45C', '#1C4032'],
+    motif: 'marketplace',
   },
 ];
 

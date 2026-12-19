@@ -238,10 +238,15 @@ function DetailModalSheet({
                         <LiveShot
                           src={modal.project.screenshot}
                           url={modal.project.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}
-                          alt={`Live homepage screenshot of ${modal.project.name}`}
+                          alt={modal.project.thumbnailLabel ?? `Live homepage screenshot of ${modal.project.name}`}
                         />
                       )}
                     </div>
+                    {modal.project.enableLivePreview && (
+                      <p className="muted" style={{ fontSize: 13 }}>
+                        Open the full case study below to explore the interactive live website preview of {modal.project.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}.
+                      </p>
+                    )}
 
                     {modal.project.secondaryScreenshot && (
                       <div className="dmodal-thumbs" aria-label="All captured screens">

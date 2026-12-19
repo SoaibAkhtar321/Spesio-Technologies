@@ -28,6 +28,7 @@ export function CoverArt({ project }: { project: Project }) {
         {project.motif === 'thread' && <ThreadMotif accent={accent} />}
         {project.motif === 'chat' && <ChatMotif accent={accent} />}
         {project.motif === 'academy' && <AcademyMotif accent={accent} />}
+        {project.motif === 'marketplace' && <MarketplaceMotif accent={accent} />}
       </svg>
     </div>
   );
@@ -224,6 +225,48 @@ function AcademyMotif({ accent }: { accent: string }) {
       <rect x="454" y="288" width="154" height="10" rx="5" fill="#efece6" fillOpacity="0.28" />
       <rect x="454" y="328" width="76" height="30" rx="8" fill={accent} fillOpacity="0.9" />
       <rect x="542" y="328" width="84" height="30" rx="8" fill="#efece6" fillOpacity="0.14" stroke="#efece6" strokeOpacity="0.3" />
+    </g>
+  );
+}
+
+function MarketplaceMotif({ accent }: { accent: string }) {
+  const tiles = [
+    [400, 150], [532, 150],
+    [400, 270], [532, 270],
+    [400, 390], [532, 390],
+  ];
+  return (
+    <g>
+      {[260, 195, 130].map((r, i) => (
+        <circle
+          key={r}
+          cx="526"
+          cy="320"
+          r={r}
+          fill="none"
+          stroke={accent}
+          strokeOpacity={0.12 + i * 0.06}
+          strokeDasharray="4 8"
+        />
+      ))}
+      {tiles.map(([x, y], i) => (
+        <g key={i} transform={`translate(${x} ${y})`}>
+          <rect
+            width="116"
+            height="102"
+            rx="14"
+            fill="#122c22"
+            stroke={accent}
+            strokeOpacity={i === 0 || i === 5 ? 0.85 : 0.4}
+          />
+          <rect x="14" y="16" width="38" height="38" rx="8" fill={accent} fillOpacity={0.22 + (i % 3) * 0.14} />
+          <rect x="14" y="66" width="80" height="8" rx="4" fill="#efece6" fillOpacity="0.65" />
+          <rect x="14" y="82" width="52" height="6" rx="3" fill={accent} fillOpacity="0.7" />
+        </g>
+      ))}
+      <path d="M120 310 H380" stroke={accent} strokeOpacity="0.28" strokeDasharray="3 7" />
+      <circle cx="170" cy="310" r="24" fill={accent} fillOpacity="0.16" stroke={accent} strokeOpacity="0.7" />
+      <circle cx="170" cy="310" r="8" fill={accent} />
     </g>
   );
 }
