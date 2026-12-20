@@ -1941,6 +1941,8 @@ html[data-theme='dark'] .hero__visual {
   background: #1c4032;
 }
 .work-tap__media .pscreen {
+  display: flex;
+  flex-direction: column;
   width: 100%;
   height: 100%;
   max-width: 100%;
@@ -1950,11 +1952,18 @@ html[data-theme='dark'] .hero__visual {
 }
 .work-tap__media .browser__bar {
   display: none;
+  flex: none;
+}
+.work-tap__media .browser__body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
 }
 .work-tap__media .browser__body,
 .work-tap__media .liveshot {
   width: 100%;
   height: 100%;
+  aspect-ratio: auto;
   object-fit: cover;
   object-position: top;
 }

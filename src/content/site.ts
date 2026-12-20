@@ -709,9 +709,9 @@ export const PROJECTS: Project[] = [
     ],
     credit: 'Developed by Spesio Technologies.',
     liveUrl: 'https://mktraders.cc',
-    screenshot: '/assets/aistudio/image_e8e6833e.png',
+    screenshot: '/work/mk-traders.jpg',
     secondaryScreenshot: {
-      src: '/assets/aistudio/image_ba15e5e0.png',
+      src: '/work/mk-traders-2.jpg',
       url: 'mktraders.cc/about',
       label: 'About Us & physical shop',
       alt: 'Screenshot of the MK Traders About Us page showcasing their physical trading shop in Rampur, Uttar Pradesh',

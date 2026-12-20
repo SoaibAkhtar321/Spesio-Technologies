@@ -60,7 +60,7 @@ const HERO_PAIRS: HeroPair[] = [
     tab: 'B2B',
     webTitle: 'MK Traders',
     webUrl: 'mktraders.cc',
-    webImg: '/assets/aistudio/image_e8e6833e.png',
+    webImg: '/work/mk-traders.jpg',
     webHref: '/work/mk-traders',
     appTitle: 'Chahat',
     appTag: 'Android dating app',

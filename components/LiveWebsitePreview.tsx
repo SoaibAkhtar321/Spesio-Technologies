@@ -146,8 +146,8 @@ export function LiveWebsitePreview({
                   <Image
                     src={fallbackImage}
                     alt={fallbackAlt ?? `${title} homepage screenshot`}
-                    width={1920}
-                    height={1080}
+                    width={1440}
+                    height={810}
                     sizes="(max-width: 760px) 94vw, 1140px"
                   />
                   <div className="liveprev__static-cap">
